@@ -14,6 +14,7 @@ Gateway académico que concentra señales y enlaces de campo y los conecta a una
 | PCB | Rev. 1 académica, dos capas de cobre |
 
 - [Nota de aplicación AN-IGW-001 Rev. 1.1](docs/application_notes/AN-IGW-001_Industrial_Gateway.pdf) — circuitos, cálculos, esquemas, montaje y reproducción.
+- [Presupuesto de potencia y arranque, §4.3, p. 4](docs/application_notes/AN-IGW-001_Industrial_Gateway.pdf#page=5) — consumo estimado de la electrónica. Las cargas de las salidas digitales se alimentan con una fuente externa.
 - [Diagrama funcional](docs/figures/README.md#pcb-académica-rev-1) y [proyecto Altium Rev. 1](hardware/academic_rev1/README.md).
 - [Entregables de hardware](deliverables/README.md) — esquemas PDF, BOM, Gerbers, taladros, Draftsman y modelos 3D.
 

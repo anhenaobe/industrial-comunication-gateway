@@ -4,7 +4,7 @@ set(CONF_FILE "${CMAKE_CURRENT_LIST_DIR}/../prj.conf")
 set(KCONFIG_ROOT "${CMAKE_CURRENT_LIST_DIR}/../Kconfig")
 set(USER_CACHE_DIR "${CMAKE_BINARY_DIR}/.cache")
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
-project(gateway_poc VERSION 0.1.0 LANGUAGES C)
+project(gateway_poc VERSION 0.2.0 LANGUAGES C)
 include("${CMAKE_CURRENT_LIST_DIR}/../CMakeLists.txt")
 
 # Zephyr 4.3 lists offsets_h as a direct dependency in the CMake code model.

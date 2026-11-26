@@ -27,7 +27,7 @@ pio run -d firmware/poc -e nucleo_f429zi_static -t upload
 pio device monitor -d firmware/poc -e nucleo_f429zi_static
 ```
 
-Seleccionar el puerto ST-LINK VCP. La consola y el enlace serial del banco usan 115200 bit/s, 8N1. Tras reiniciar, buscar `Industrial Gateway PoC v0.2.0`, actividad de LED y consola, enlace e IPv4. La identificación de arranque se toma de [diagnostics.h](src/diagnostics.h). Los metadatos de proyecto CMake aún declaran 0.1.0 y se conservan como parte del firmware entregado.
+Seleccionar el puerto ST-LINK VCP. La consola y el enlace serial del banco usan 115200 bit/s, 8N1. Tras reiniciar, buscar `Industrial Gateway PoC v0.2.0`, actividad de LED y consola, enlace e IPv4. La identificación de arranque se toma de [diagnostics.h](src/diagnostics.h).
 
 El entorno `nucleo_f429zi_dhcp` requiere un servidor DHCP y un destino configurado explícitamente para enviar UDP. El [script nativo de Windows](build.ps1) compila ambos perfiles con los paquetes Zephyr, GNU Arm Embedded y DTC de PlatformIO. Con un entorno virtual activo que incluya west, CMake, Ninja y las dependencias de Zephyr, ejecutar desde la raíz:
 
