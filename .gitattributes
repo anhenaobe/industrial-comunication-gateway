@@ -1,0 +1,6 @@
+# Keep the delivered Altium project metadata and BOM byte-identical to their exports.
+deliverables/BOM.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+hardware/academic_rev1/Industrial_Gateway_Academic.PrjPcb -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+hardware/academic_rev1/Industrial_Gateway_Academic.OutJob -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# This saved library package ends with a blank line written by Altium.
+hardware/academic_rev1/libraries/Gateway_Academic.LibPkg -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

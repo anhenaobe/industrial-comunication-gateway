@@ -40,7 +40,7 @@ their prior pin lengths. Keep the compact existing zigzag/plate graphics. This
 shortening moves electrical tips toward the body; existing schematic instances
 are not automatically updated. Tips can be off the100mil grid; a10mil snap grid
 is needed for these new passive models. Review connectivity before any library
-update of placed instances. See [verified change report](../../../docs/hardware/passive_pin_normalization.md).
+update of placed instances. See [archived pin-length readback](../../../docs/hardware/evidence/pin_length_normalization).
 
 ##2026-11-08 closure additions
 

@@ -1,0 +1,29 @@
+Extractos de registros compartidos por el usuario durante las pruebas de la PoC.
+
+--- Consola STM32 / recepción UART, después de cambiar al canal B4/A4 ---
+[00:00:10.062,000] <inf> poc_diag: alive uptime_ms=10062
+[00:00:10.133,000] <inf> poc_rs485: RS-485 RX burst bytes=7 total=357 hex=54 45 53 54 31 32 33
+[00:00:10.335,000] <inf> poc_rs485: RS-485 RX burst bytes=7 total=364 hex=54 45 53 54 31 32 33
+[00:00:10.527,000] <inf> poc_rs485: RS-485 RX burst bytes=7 total=371 hex=54 45 53 54 31 32 33
+[00:00:10.729,000] <inf> poc_rs485: RS-485 RX burst bytes=7 total=378 hex=54 45 53 54 31 32 33
+[00:00:10.931,000] <inf> poc_rs485: RS-485 RX burst bytes=7 total=385 hex=54 45 53 54 31 32 33
+[00:00:11.062,000] <inf> poc_diag: alive uptime_ms=11062
+
+--- Primera trama válida recibida por UDP ---
+192.0.2.2:59834 type=heartbeat seq=208 message='poc=gateway version=0.2.0 seq=208 uptime_ms=417740'
+192.0.2.2:59834 type=rs485 seq=1 duplicate=False discontinuity=False payload=b'TEST123'
+
+--- Serie de diez tramas válidas recibidas por UDP ---
+192.0.2.2:59834 type=heartbeat seq=291 message='poc=gateway version=0.2.0 seq=291 uptime_ms=583780'
+192.0.2.2:59834 type=rs485 seq=10 duplicate=False discontinuity=True payload=b'TEST123'
+192.0.2.2:59834 type=rs485 seq=11 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=rs485 seq=12 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=rs485 seq=13 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=rs485 seq=14 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=rs485 seq=15 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=rs485 seq=16 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=heartbeat seq=292 message='poc=gateway version=0.2.0 seq=292 uptime_ms=585782'
+192.0.2.2:59834 type=rs485 seq=17 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=rs485 seq=18 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=rs485 seq=19 duplicate=False discontinuity=False payload=b'TEST123'
+192.0.2.2:59834 type=heartbeat seq=293 message='poc=gateway version=0.2.0 seq=293 uptime_ms=587784'

@@ -41,3 +41,23 @@ config POC_SEND_INTERVAL_MS
 	default 2000
 
 endmenu
+
+menu "PoC RS-485 input"
+
+config POC_FRAME_TIMEOUT_MS
+	int "Incomplete frame timeout in milliseconds"
+	range 20 5000
+	default 100
+	help
+	  Maximum idle time while a frame candidate is open. This is not the
+	  primary frame delimiter.
+
+config POC_FORWARD_QUEUE_DEPTH
+	int "Accepted frame forwarding queue depth"
+	range 1 16
+	default 4
+	help
+	  Fixed number of validated frames retained while Ethernet is unavailable.
+	  When full, the oldest queued frame is discarded so current evidence is kept.
+
+endmenu

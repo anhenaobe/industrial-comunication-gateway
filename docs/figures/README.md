@@ -1,46 +1,37 @@
-# Figuras
+# Diagramas del gateway
 
-`industrial_gateway_architecture.drawio` contiene la arquitectura funcional y
-el Power Tree del baseline actual. Las selecciones eléctricas y los cálculos se
-detallan en [el documento técnico](../industrial_gateway_requirements.md).
+## PCB académica Rev. 1
 
-El Power Tree muestra las dos entradas, sus TDS3011P y ramas LTC4414 +
-DMP6023LSS-13, el NIS3071MT4TWG y los dos bucks. Los TDS representan conexiones
-en derivación a GND. Las flechas funcionales no son conexiones pin a pin.
+```mermaid
+flowchart LR
+    VIN["Entrada nominal de 24 V CC"] --> EF["Fusible, protección de polaridad y TPS26620"]
+    EF --> B3["Buck LMR36015 · 3,3 V"]
+    EF --> B5["Buck LMR36015 · 5 V"]
+    B3 --> MCU["STM32H723VET6"]
+    MCU <-->|RMII y MDIO| ETH["1 × Ethernet 10/100 Mb/s · DP83826I"]
+    MCU <-->|UART y control de dirección| RS["1 × RS-485 half-duplex · THVD1420"]
+    MCU <-->|FDCAN| CAN["1 × CAN-FD · ATA6561"]
+    DI["2 entradas digitales aisladas · ISO1212"] --> MCU
+    MCU --> DO["2 salidas protegidas de lado bajo · BSP75N"]
+    B5 -->|mando a 5 V| DO
+```
 
-Las exportaciones visuales deben generarse desde esta fuente editable.
-Los archivos editoriales `.$*.bkp` están excluidos mediante `.gitignore`.
+Los retornos, la distribución de 3,3 V y las conexiones de campo se detallan en los [esquemas de la nota de aplicación](../application_notes/AN-IGW-001_Industrial_Gateway.pdf) y en los [entregables Rev. 1](../../deliverables/README.md).
 
-## Diagrama de bloques de hardware y firmware
+## Banco PoC v0.2.0
 
-[`industrial_gateway_firmware_block_diagram.drawio`](industrial_gateway_firmware_block_diagram.drawio)
-complementa la figura general con el MCU central, sus periféricos internos y
-las interfaces físicas externas de Rev. A en una página horizontal. Los seis
-módulos funcionales son responsabilidades propuestas para desarrollo con Zephyr:
-**NOT IMPLEMENTED / NOT VALIDATED**. No fija hilos, pines ni protocolos de aplicación.
+```mermaid
+flowchart LR
+    TX["PC · script emisor"] --> USB["USB-UART"]
+    USB --> A["MAX485 emisor"]
+    A -->|Bus A/B| B["MAX485 receptor"]
+    B -->|RO a 5 V| LV["WCMCU-0108 · B4 a A4"]
+    LV -->|3,3 V · PG9| UART["NUCLEO-F429ZI · ISR USART6"]
+    UART --> RB["Ring buffer"]
+    RB --> PARSER["Parser · versión, longitud y CRC"]
+    PARSER -->|Trama válida| FIFO["Cola de 4 tramas"]
+    FIFO --> ETH["Ethernet UDP · GWUD"]
+    ETH --> RX["PC · receptor UDP"]
+```
 
-La organización sigue el enfoque solicitado del capítulo 2, figura 2-3, de
-*Making Embedded Systems*, segunda edición, de Elecia White. La selección de
-componentes procede del [documento técnico local](../industrial_gateway_requirements.md);
-la PoC unidireccional no limita los dos buses RS-485 half-duplex del producto.
-El archivo contiene bloques y conectores editables, sin imágenes incrustadas.
-
-## Contexto y organigrama de firmware
-
-- [`industrial_gateway_context.drawio`](industrial_gateway_context.drawio): una sola entidad del producto y sus relaciones con equipos industriales, red superior, cargas, técnico mediante PC externo y las dos fuentes de energía. CU-01 a CU-03 son una síntesis académica; no sustituyen UC-01 a UC-06.
-- [`industrial_gateway_firmware_organigram.drawio`](industrial_gateway_firmware_organigram.drawio): Gateway Application coordina cuatro grupos funcionales, con sus submódulos y dependencias de UART/USART, FDCAN, Ethernet y GPIO compartido para DI/DO. Zephyr es la plataforma de ejecución y servicios.
-
-Ambas figuras representan el producto Rev. A completo y complementan el diagrama
-de bloques; no se limitan a la PoC. La organización sigue las referencias
-conceptuales de las figuras 2-1 y 2-4 del capítulo 2 de *Making Embedded Systems*,
-segunda edición, de Elecia White. Son XML sin comprimir, con formas y conectores
-editables, en una página por archivo. **PROPOSED / NOT IMPLEMENTED / NOT VALIDATED**.
-
-La fuente principal es el [documento técnico local](../industrial_gateway_requirements.md),
-complementado por la [PoC](../proof_of_concept.md) y su
-[arquitectura de firmware](../firmware_architecture_poc.md). El antiguo
-`docs/industrial_linux_gateway_requirements.md` está eliminado en el árbol de
-trabajo; sus actores y UC-01 a UC-06 se consultaron en `HEAD` local como referencia
-histórica, sin restaurar el archivo ni trasladar decisiones eléctricas anteriores.
-Las condiciones de autorización, el origen de las órdenes de DO, los protocolos
-de aplicación y el medio concreto de mantenimiento continúan pendientes.
+La consola ST-LINK por USART3 muestra el diagnóstico. El firmware emite heartbeats UDP además de los datagramas `GWUD`. Consulte la [guía de reproducción](../../firmware/poc/README.md) y los [resultados](../proof_of_concept.md).

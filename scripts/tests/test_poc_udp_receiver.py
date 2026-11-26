@@ -89,6 +89,18 @@ class ReceiverTest(unittest.TestCase):
             receiver.main()
         self.assertEqual(error.exception.code, 2)
 
+    def test_forwarded_frame_is_distinguished(self):
+        fake = unittest.mock.MagicMock()
+        fake.__enter__.return_value = fake
+        datagram = b"GWUD" + bytes([1, 0]) + (4).to_bytes(4, "big") + (7).to_bytes(2, "big") + b"TEST123"
+        fake.recvfrom.side_effect = [(datagram, ("192.0.2.2", 12345)), KeyboardInterrupt]
+        output = io.StringIO()
+        with patch.object(receiver.socket, "socket", return_value=fake), \
+                patch("sys.argv", ["receiver"]), contextlib.redirect_stdout(output):
+            receiver.main()
+        self.assertIn("type=rs485 seq=4", output.getvalue())
+        self.assertIn("payload=b'TEST123'", output.getvalue())
+
     def test_bind_error_is_reported(self):
         fake = unittest.mock.MagicMock()
         fake.__enter__.return_value = fake
