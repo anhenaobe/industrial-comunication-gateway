@@ -1,5 +1,11 @@
 # Industrial Communication Gateway
 
+<p align="center">
+  <img src="docs/figures/pcb_rev1_front.png" alt="Cara superior de la PCB académica Rev. 1" width="48%">
+  <img src="docs/figures/pcb_rev1_back.png" alt="Cara inferior de la PCB académica Rev. 1" width="48%">
+</p>
+<p align="center"><sub>Vistas CAD de la PCB académica Rev. 1. Fabricación y validación física pendientes.</sub></p>
+
 Gateway académico que concentra señales y enlaces de campo y los conecta a una red Ethernet. La entrega incluye el **diseño electrónico Rev. 1** en Altium y una **prueba de concepto independiente v0.2.0** que demuestra el trayecto RS-485 → UDP en una NUCLEO-F429ZI con Zephyr.
 
 ## Diseño académico Rev. 1
